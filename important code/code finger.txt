@@ -1,0 +1,26 @@
+
+$date=date_create("",timezone_open("Africa/cairo"));
+$data=filter_input(INPUT_GET,"get");
+$time_work= 8;
+$time_start_work=date_create("09:00:00");
+$time_end_work=date_create("16:00:00");
+if($data=="Start"){
+    $time_in= date_create(date_format($date,"H:i:s"));
+    $time_on=date_diff($time_start_work,$time_in);
+    echo $time_on->h . ":" . $time_on->i.":".$time_on->s;
+}elseif($data="End"){
+    $time_out= date_create(date_format($date,"H:i:s"));
+    $time_off=date_diff( $time_out,$time_end_work);
+    if($time_out==$time_end_work){
+        echo "You Finsh Your Time Work";
+    }else{
+
+        echo  $time_off->h . ":" . $time_off->i.":".$time_off->s;
+    }
+}
+
+?>
+<form action="" method="get">
+    <input type="text" name="get">
+    <input type="submit">
+</form>
